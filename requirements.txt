@@ -1,0 +1,9 @@
+﻿numpy
+scikit-learn
+split-folders
+thop
+torch
+torchinfo
+torchview
+torchvision
+tqdm
