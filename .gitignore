@@ -15,7 +15,7 @@ venv/
 
 /docs/
 /experiment_results/
-/model_artifacts/model_graph/
+/model_artifacts/model_graph/*.png
 *.pth
 *.pt
 *.ckpt

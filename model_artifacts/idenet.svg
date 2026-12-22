@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1728" viewBox="0 -86 900 1728" role="img" aria-label="IdeNet and IdeNet-SE">
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" viewBox="0 0 10 10">
+      <path d="M0 1 9 5 0 9 2 5Z" fill="#102746"/>
+    </marker>
+    <style>
+      text { font: 17px Arial, Helvetica, sans-serif; text-anchor: middle; fill: #081c38; }
+      .frame { fill: #f5f9ff; stroke: #58739a; stroke-width: 1.3; }
+      .box { stroke-width: 1.4; }
+      .down { fill: #ff9869; stroke: #ac411b; }
+      .res { fill: #61c4ff; stroke: #0061a8; }
+      .op { fill: #ffffff; stroke: #253e60; }
+      .conv { fill: #57e4c0; stroke: #007968; }
+      .pool { fill: #ffda4c; stroke: #a46a00; }
+      .linear { fill: #b6a1ff; stroke: #6040be; }
+      .attention { fill: #ff9ec8; stroke: #ad2464; }
+      .stage { text-anchor: start; font-size: 16px; font-weight: bold; }
+      .rate { font-weight: normal; font-size: 15px; }
+      .expansion { fill: #cb0058; font-weight: bold; }
+      .shape { text-anchor: end; font-size: 15px; fill: #233f65; }
+      .name { font-weight: bold; font-size: 16px; }
+      .left { text-anchor: start; }
+      .detail { font-size: 15px; }
+      .times { font-size: 19px; font-weight: bold; text-anchor: end; }
+      .flow, .line { fill: none; stroke: #102746; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+      .flow { marker-end: url(#arrow); }
+      .node { fill: #102746; }
+    </style>
+    <g id="add">
+      <circle r="11" fill="#fff" stroke="#102746" stroke-width="1.7"/>
+      <path class="line" d="M-5 0H5 M0 -5V5"/>
+    </g>
+    <g id="compact-stage">
+      <rect class="frame" x="-202" width="404" height="138" rx="13"/>
+      <rect class="box res" x="-143" y="36" width="286" height="36" rx="7"/>
+      <text class="name" y="60">Residual block</text>
+      <path class="flow" d="M0 92V73"/>
+      <rect class="box down" x="-143" y="92" width="286" height="36" rx="7"/>
+      <text class="name" y="116">Downsampling block</text>
+    </g>
+  </defs>
+
+  <rect y="-86" width="900" height="1728" fill="white"/>
+
+  <!-- Stage 1. The multiplicity applies to the entire blue block, including its skip. -->
+  <rect class="frame" x="105" y="936" width="690" height="570" rx="15"/>
+  <text class="stage" x="125" y="961">Stage 1<tspan class="rate">  ·  Expansion <tspan class="expansion">×2</tspan></tspan></text>
+  <text class="shape" x="775" y="961">56 × 56 × 64</text>
+  <rect class="box down" x="165" y="1222" width="570" height="268" rx="12"/>
+  <text class="name left" x="183" y="1249">Downsampling block</text>
+  <rect class="box res" x="165" y="974" width="570" height="224" rx="12"/>
+  <text class="name left" x="183" y="1007">Residual block</text>
+  <text class="times" x="152" y="1093">3×</text>
+
+  <!-- Stem -->
+  <text x="450" y="1623">Input  ·  224 × 224 × 3</text>
+  <path class="flow" d="M450 1600V1577"/>
+  <rect class="box conv" x="248" y="1532" width="404" height="44" rx="8"/>
+  <text x="450" y="1560">3×3 Conv, stride 2  ·  BN  ·  ReLU6</text>
+  <text class="detail left" x="469" y="1525">112 × 112 × 32</text>
+  <path class="line" d="M450 1532V1475"/>
+  <circle class="node" cx="450" cy="1475" r="3.4"/>
+
+  <!-- First stride-two block: expansion and projected shortcut -->
+  <path class="flow" d="M450 1475H340V1460"/>
+  <rect class="box op" x="180" y="1411" width="320" height="48" rx="7"/>
+  <text x="340" y="1431">1×1 Pointwise Conv (PW)</text>
+  <text class="detail" x="340" y="1450">32 → 64 (<tspan class="expansion">×2</tspan>)  ·  BN  ·  ReLU6</text>
+  <path class="flow" d="M340 1411V1394"/>
+  <rect class="box op" x="180" y="1345" width="320" height="48" rx="7"/>
+  <text x="340" y="1365">3×3 Depthwise Conv (DW)</text>
+  <text class="detail" x="340" y="1384">Stride 2  ·  BN  ·  ReLU6</text>
+  <path class="flow" d="M340 1345V1328"/>
+  <rect class="box op" x="180" y="1289" width="320" height="38" rx="7"/>
+  <text x="340" y="1314">1×1 PW Conv  ·  64 → 64  ·  BN</text>
+  <path class="flow" d="M340 1289V1271H438"/>
+
+  <path class="flow" d="M450 1475H620V1460"/>
+  <rect class="box op" x="520" y="1411" width="200" height="48" rx="7"/>
+  <text x="620" y="1431">2×2 Average Pool</text>
+  <text class="detail" x="620" y="1450">Stride 2</text>
+  <path class="flow" d="M620 1411V1394"/>
+  <rect class="box op" x="520" y="1345" width="200" height="48" rx="7"/>
+  <text x="620" y="1375">Batch Norm (BN)</text>
+  <path class="flow" d="M620 1345V1328"/>
+  <rect class="box op" x="520" y="1289" width="200" height="38" rx="7"/>
+  <text class="detail" x="620" y="1314">1×1 PW Conv  ·  32 → 64</text>
+  <path class="flow" d="M620 1289V1271H462"/>
+  <use href="#add" x="450" y="1271"/>
+
+  <!-- First stride-one block: identity shortcut -->
+  <path class="line" d="M450 1260V1177"/>
+  <text class="detail left" x="469" y="1215">56 × 56 × 64</text>
+  <circle class="node" cx="450" cy="1177" r="3.4"/>
+  <path class="flow" d="M450 1177H696V1001H462"/>
+  <path class="flow" d="M450 1177V1163"/>
+  <rect class="box op" x="254" y="1130" width="392" height="32" rx="7"/>
+  <text x="450" y="1152">1×1 PW Conv  ·  64 → 128 (<tspan class="expansion">×2</tspan>)  ·  BN  ·  ReLU6</text>
+  <path class="flow" d="M450 1130V1113"/>
+  <rect class="box op" x="254" y="1080" width="392" height="32" rx="7"/>
+  <text x="450" y="1102">3×3 DW Conv  ·  BN  ·  ReLU6</text>
+  <path class="flow" d="M450 1080V1063"/>
+  <rect class="box op" x="254" y="1030" width="392" height="32" rx="7"/>
+  <text x="450" y="1052">1×1 PW Conv  ·  128 → 64  ·  BN</text>
+  <path class="flow" d="M450 1030V1013"/>
+  <use href="#add" x="450" y="1001"/>
+
+  <!-- Parallel paths -->
+  <rect class="frame" x="23" y="588" width="404" height="300" rx="13"/>
+  <text class="stage" x="42" y="612">Shallow path</text>
+  <text class="shape" x="408" y="612">14 × 14 × 256</text>
+  <use href="#compact-stage" x="675" y="750"/>
+  <text class="stage" x="492" y="774">Stage 2<tspan class="rate">  ·  Expansion ×3</tspan></text>
+  <text class="shape" x="858" y="774">28 × 28 × 128</text>
+  <text class="times" x="519" y="811">2×</text>
+  <use href="#compact-stage" x="675" y="588"/>
+  <text class="stage" x="492" y="612">Stage 3<tspan class="rate">  ·  Expansion ×3</tspan></text>
+  <text class="shape" x="858" y="612">14 × 14 × 256</text>
+  <text class="times" x="519" y="649">3×</text>
+  <path class="line" d="M450 990V912"/>
+  <circle class="node" cx="450" cy="912" r="3.4"/>
+  <path class="flow" d="M450 912H225V879"/>
+  <path class="flow" d="M450 912H675V879"/>
+  <path class="flow" d="M675 786V717"/>
+
+  <rect class="box conv" x="63" y="814" width="324" height="64" rx="8"/>
+  <text x="225" y="841">3×3 DW Conv, stride 2</text>
+  <text class="detail" x="225" y="864">BN  ·  ReLU6</text>
+  <path class="flow" d="M225 814V776"/>
+  <text class="detail left" x="241" y="800">28 × 28 × 64</text>
+  <rect class="box conv" x="63" y="711" width="324" height="64" rx="8"/>
+  <text x="225" y="738">1×1 PW Conv  ·  64 → 256</text>
+  <text class="detail" x="225" y="761">BN</text>
+  <path class="flow" d="M225 711V673"/>
+  <text class="detail left" x="241" y="697">28 × 28 × 256</text>
+  <rect class="box pool" x="63" y="624" width="324" height="48" rx="8"/>
+  <text x="225" y="654">2×2 Max Pool</text>
+
+  <!-- Channel fusion -->
+  <path class="flow" d="M225 624V565H407V533"/>
+  <path class="flow" d="M675 624V565H493V533"/>
+  <rect class="box pool" x="248" y="492" width="404" height="40" rx="8"/>
+  <text x="450" y="518">Concatenate  ·  14 × 14 × 512</text>
+  <path class="flow" d="M450 492V471"/>
+  <rect class="box conv" x="248" y="428" width="404" height="42" rx="8"/>
+  <text x="450" y="455">1×1 PW Conv  ·  512 → 256  ·  BN  ·  ReLU6</text>
+  <path class="flow" d="M450 428V407"/>
+  <text class="detail left" x="469" y="422">14 × 14 × 256</text>
+  <rect class="box attention" x="274" y="370" width="352" height="36" rx="8" stroke-dasharray="6 4"/>
+  <text x="450" y="394">Squeeze-and-Excitation (optional)</text>
+
+  <!-- Final stage and classifier -->
+  <use href="#compact-stage" x="450" y="210"/>
+  <text class="stage" x="267" y="234">Stage 4<tspan class="rate">  ·  Expansion ×2</tspan></text>
+  <text class="shape" x="633" y="234">7 × 7 × 512</text>
+  <text class="times" x="294" y="271">1×</text>
+  <path class="flow" d="M450 370V339"/>
+  <text class="detail left" x="469" y="364">14 × 14 × 256</text>
+  <path class="flow" d="M450 246V197"/>
+  <rect class="box pool" x="274" y="162" width="352" height="34" rx="7"/>
+  <text x="450" y="185">Global Average Pool</text>
+  <path class="flow" d="M450 162V135"/>
+  <text class="detail left" x="469" y="153">1 × 1 × 512</text>
+  <rect class="box op" x="307" y="100" width="286" height="34" rx="7"/>
+  <text x="450" y="123">Flatten</text>
+  <path class="flow" d="M450 100V73"/>
+  <text class="detail left" x="469" y="91">512</text>
+  <rect class="box linear" x="307" y="38" width="286" height="34" rx="7"/>
+  <text x="450" y="61">Linear  ·  512 → 512</text>
+  <path class="flow" d="M450 38V11"/>
+  <text class="detail left" x="469" y="29">512</text>
+  <rect class="box linear" x="307" y="-24" width="286" height="34" rx="7"/>
+  <text x="450" y="-1">Linear  ·  512 → C</text>
+  <path class="flow" d="M450 -24V-44"/>
+  <text x="450" y="-53">Class logits  ·  C</text>
+</svg>
