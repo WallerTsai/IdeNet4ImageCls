@@ -23,8 +23,8 @@ from torch.utils.data import DataLoader
 from torchvision import datasets
 from torchvision.transforms import v2
 
-from model import IdeNet, IdeNetSE
-from classifier import ImageClassifier
+from models.idenet import IdeNet, IdeNetSE
+from models.classifier import ImageClassifier
 
 
 SEED = 78

@@ -2,7 +2,7 @@
 
 from torchview import draw_graph
 
-from model import IdeNet, IdeNetSE
+from models.idenet import IdeNet, IdeNetSE
 
 
 def render_graph(model_graph, output_dir: Path, filename: str) -> None:

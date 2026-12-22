@@ -15,7 +15,7 @@ from sklearn.metrics import (
 )
 from torchvision.models import resnet18, ResNet18_Weights
 
-from a02_train_baseline import (
+from train_idenet import (
     SEED,
     FLOWER_DATASET,
     ANIMAL_DATASET,

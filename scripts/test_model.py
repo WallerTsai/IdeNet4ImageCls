@@ -1,5 +1,5 @@
 import torch
-from model import IdeNet
+from models.idenet import IdeNet
 
 device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 print(device)

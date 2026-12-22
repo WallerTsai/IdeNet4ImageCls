@@ -4,7 +4,7 @@ import torch
 import torch.nn as nn
 from thop import profile
 
-from model import IdeNet, IdeNetSE
+from models.idenet import IdeNet, IdeNetSE
 
 
 def count_parameters(model: nn.Module) -> tuple[int, int]:

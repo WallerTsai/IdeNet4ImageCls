@@ -1,6 +1,6 @@
 ﻿import torch
 from torchinfo import summary
-from model import IdeNet, IdeNetSE
+from models.idenet import IdeNet, IdeNetSE
 
 
 def visualize_model_structure() -> None:
